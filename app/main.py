@@ -52,13 +52,13 @@ def get_flights():
 @app.get("/api/flights/{flight_id}")
 def get_flight_by_id(flight_id: str):
     flights = get_flights()
-    flight = next((f for f in flights if f["flight_id"] == flight_id.upper()), None)
+    flight = next(
+        (f for f in flights if f["flight_id"] == flight_id.upper()), None)
     if not flight:
         raise HTTPException(status_code=404, detail="Flight not found")
     return flight
 
-
-# Airports Data 
+# Airports Data
 @app.get("/api/airports")
 def get_airports():
     return [
