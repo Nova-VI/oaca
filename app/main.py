@@ -58,6 +58,7 @@ def get_flight_by_id(flight_id: str):
         raise HTTPException(status_code=404, detail="Flight not found")
     return flight
 
+
 # Airports Data
 @app.get("/api/airports")
 def get_airports():
