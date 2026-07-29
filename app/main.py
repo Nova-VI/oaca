@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI(
     title="OACA Internal API",
@@ -44,6 +44,39 @@ def get_flights():
             "destination": "DJE",
             "status": "Boarding",
             "departure_time": "13:10"
+        }
+    ]
+
+
+# Single Flight Lookup
+@app.get("/api/flights/{flight_id}")
+def get_flight_by_id(flight_id: str):
+    flights = get_flights()
+    flight = next(
+        (f for f in flights if f["flight_id"] == flight_id.upper()), None)
+    if not flight:
+        raise HTTPException(status_code=404, detail="Flight not found")
+    return flight
+
+
+# Airports Data
+@app.get("/api/airports")
+def get_airports():
+    return [
+        {
+            "code": "TUN",
+            "name": "Tunis-Carthage International Airport",
+            "city": "Tunis"
+        },
+        {
+            "code": "MIR",
+            "name": "Monastir Habib Bourguiba International Airport",
+            "city": "Monastir"
+        },
+        {
+            "code": "DJE",
+            "name": "Djerba-Zarzis International Airport",
+            "city": "Djerba"
         }
     ]
 
