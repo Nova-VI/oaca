@@ -25,6 +25,29 @@ def test_get_flights():
     assert data[0]["flight_id"] == "TU716"
 
 
+def test_get_flight_by_id_success():
+    response = client.get("/api/flights/TU716")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["flight_id"] == "TU716"
+    assert data["airline"] == "Tunisair"
+
+
+def test_get_flight_by_id_not_found():
+    response = client.get("/api/flights/INVALID99")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Flight not found"}
+
+
+def test_get_airports():
+    response = client.get("/api/airports")
+    assert response.status_code == 200
+    data = response.json()
+    assert isinstance(data, list)
+    assert len(data) == 3
+    assert data[0]["code"] == "TUN"
+
+
 def test_get_staff():
     response = client.get("/api/staff")
     assert response.status_code == 200
