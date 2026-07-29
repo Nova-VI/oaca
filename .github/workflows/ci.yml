@@ -39,7 +39,7 @@ jobs:
     # Run Unit Tests
     - name: Run Pytest
       run: |
-        pytest
+        python -m pytest
 
     # Log in to GitHub Container Registry
     - name: Log in to GitHub Container Registry
