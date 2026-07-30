@@ -1,0 +1,30 @@
+---
+- name: Ansible CD - Deploy OACA Internal API
+  hosts: oaca_servers
+  tasks:
+    - name: Ensure old OACA container is stopped
+      community.docker.docker_container:
+        name: oaca-api-live
+        state: absent
+
+    - name: Pull and launch latest OACA API container from GHCR
+      community.docker.docker_container:
+        name: oaca-api-live
+        image: ghcr.io/nova-vi/oaca:latest
+        state: started
+        restart_policy: always
+        published_ports:
+          - "8000:8000"
+
+    - name: Healthcheck - Verify API is responding
+      uri:
+        url: "http://localhost:8000/api/health"
+        status_code: 200
+      register: result
+      until: result.status == 200
+      retries: 5
+      delay: 2
+
+    - name: Print deployment success status
+      debug:
+        msg: "OACA API successfully deployed and healthy via Ansible!"
