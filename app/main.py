@@ -1,10 +1,14 @@
 from fastapi import FastAPI, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI(
     title="OACA Internal API",
     description="Proof of Concept API for OACA Flight & Staff Management",
     version="1.0.0"
 )
+
+# Enable Prometheus metrics endpoint automatically
+Instrumentator().instrument(app).expose(app)
 
 
 # Health Check
